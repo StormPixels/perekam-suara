@@ -1,0 +1,7 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'id.suara.perekam'
+    compileSdk 34
+    signingConfigs { debug { storeFile file('perekam.p12'); storeType 'pkcs12'; storePassword 'perekam123'; keyAlias 'perekam'; keyPassword 'perekam123' } }
+    defaultConfig { applicationId 'id.suara.perekam'; minSdk 24; targetSdk 34; versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger() + 1); versionName '1.1' }
+}
